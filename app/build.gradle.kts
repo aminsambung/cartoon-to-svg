@@ -1,11 +1,14 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    // Tambahan wajib untuk Kotlin 2.0+
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" 
 }
 
 android {
     namespace = "com.replica.island"
     compileSdk = 34
+
     defaultConfig {
         applicationId = "com.replica.island"
         minSdk = 26
@@ -13,9 +16,23 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-    buildFeatures { compose = true }
-    composeOptions { kotlinCompilerExtensionVersion = "1.5.8" }
-    kotlinOptions { jvmTarget = "17" }
+
+    buildFeatures { 
+        compose = true 
+    }
+    
+    // Pastikan blok composeOptions sudah DIHAPUS atau DIKOMENTARI
+    // composeOptions { 
+    //     kotlinCompilerExtensionVersion = "1.5.8" 
+    // }
+    
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { 
+        jvmTarget = "17" 
+    }
 }
 
 dependencies {
